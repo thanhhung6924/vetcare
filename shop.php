@@ -8,7 +8,8 @@ $categories = getCategories();
 // Lấy sản phẩm nổi bật
 $featuredProducts = getFeaturedProducts(4);
 
-
+echo "CAT = " . ($_GET['cat'] ?? 'NULL');
+die();
 
 // Lấy từ khóa tìm kiếm phổ biến
 $popularSearches = [

@@ -45,10 +45,9 @@ body {
 }
 
 .text-gradient {
-  background: var(--gradient-primary);
+  background-image: linear-gradient(135deg, #eb8f25, #10b981);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  background-clip: text;
   font-weight: 600;
 }
 
@@ -300,13 +299,13 @@ body {
 .stat-number {
   font-size: 1.5rem;
   font-weight: 700;
-  color: var(--text-dark);
+  color: #5e008a;
   line-height: 1;
 }
 
 .stat-label {
   font-size: 0.875rem;
-  color: var(--text-light);
+  color: #5e008a;
 }
 
 /* ===== Stats Section ===== */

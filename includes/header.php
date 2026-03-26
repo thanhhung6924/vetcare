@@ -349,17 +349,21 @@ ini_set('display_errors', 1);
                             <i class="fas fa-pills"></i>
                             <span>Tất cả sản phẩm</span>
                         </a>
-                        <a href="/shop.php?cat=medicine" class="mobile-submenu-link">
+                        <a href="/shop/products.php?category=1" class="mobile-submenu-link">
                             <i class="fas fa-capsules"></i>
                             <span>Thuốc</span>
                         </a>
-                        <a href="/shop.php?cat=supplements" class="mobile-submenu-link">
+                        <a href="/shop/products.php?category=2" class="mobile-submenu-link">
                             <i class="fas fa-leaf"></i>
                             <span>Thực phẩm chức năng</span>
                         </a>
-                        <a href="/shop.php?cat=devices" class="mobile-submenu-link">
+                        <a href="/shop/products.php?category=3" class="mobile-submenu-link">
                             <i class="fas fa-heartbeat"></i>
                             <span>Thiết bị y tế</span>
+                        </a>
+                        <a href="/shop/products.php?category=4" class="mobile-submenu-link">
+                            <i class="fas fa-heartbeat"></i>
+                            <span>Vật tư thú y</span>
                         </a>
                         <a href="/orders.php" class="mobile-submenu-link">
                             <i class="fas fa-shopping-bag"></i>
@@ -535,23 +539,27 @@ ini_set('display_errors', 1);
                             </li>
 
                             <li>
-                                <a class="dropdown-item" href="/shop.php?cat=medicine">
-                                    <i class="fas fa-stethoscope"></i>Sản phẩm thú y
+                                <a class="dropdown-item" href="/shop/products.php?category=1">
+                                    <i class="fas fa-stethoscope"></i>Thuốc thú y
                                 </a>
                             </li>
 
                             <li>
-                                <a class="dropdown-item" href="/shop.php?cat=supplements">
-                                    <i class="fas fa-drumstick-bite"></i>Thức ăn & dinh dưỡng
+                                <a class="dropdown-item" href="/shop/products.php?category=2">
+                                    <i class="fas fa-drumstick-bite"></i>Thực phẩm bổ sung thú cưng
                                 </a>
                             </li>
 
                             <li>
-                                <a class="dropdown-item" href="/shop.php?cat=devices">
-                                    <i class="fas fa-bone"></i>Phụ kiện & đồ chơi
+                                <a class="dropdown-item" href="/shop/products.php?category=3">
+                                    <i class="fas fa-bone"></i>Thiết bị thú y
                                 </a>
                             </li>
-
+                            <li>
+                                <a class="dropdown-item" href="/shop/products.php?category=4">
+                                    <i class="fas fa-bone"></i>Vật tư thú y
+                                </a>
+                            </li>
                             <li>
                                 <hr class="dropdown-divider">
                             </li>

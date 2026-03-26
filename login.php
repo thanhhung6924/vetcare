@@ -15,10 +15,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Bắt đầu output buffering để tránh output trước JSON
     // Json khởi tạo trước nhưng chưa có dữ liệu
     ob_start();
-    
+
     // Set content type để đảm bảo response luôn là JSON
     header('Content-Type: application/json');
-    
+
     $username = trim($_POST['username']);
     $password = $_POST['password'];
     $remember = isset($_POST['remember']);
@@ -33,7 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     try {
-                $query = "
+        $query = "
             SELECT u.user_id, u.username, u.email, u.password, ui.phone, u.role_id, r.role_name, ui.full_name 
             FROM users u
             JOIN roles r ON u.role_id = r.role_id
@@ -83,7 +83,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         $stmt_token->execute();
                         $stmt_token->close();
                     }
-                }   
+                }
 
                 // Trả JSON cho JS xử lý
                 ob_clean(); // Clear any output
@@ -113,7 +113,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         $stmt->close();
-        
     } catch (Exception $e) {
         ob_clean(); // Clear any output
         echo json_encode([
@@ -135,6 +134,7 @@ if (isset($_GET['logout'])) {
 ?>
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -165,10 +165,10 @@ if (isset($_GET['logout'])) {
             left: 0;
             width: 100%;
             height: 100%;
-            background: linear-gradient(135deg, 
-                rgba(15, 23, 42, 0.7) 0%, 
-                rgba(30, 41, 59, 0.8) 50%,
-                rgba(51, 65, 85, 0.7) 100%);
+            background: linear-gradient(135deg,
+                    rgba(15, 23, 42, 0.7) 0%,
+                    rgba(30, 41, 59, 0.8) 50%,
+                    rgba(51, 65, 85, 0.7) 100%);
             z-index: 1;
         }
 
@@ -187,7 +187,7 @@ if (isset($_GET['logout'])) {
             max-width: 500px;
             background: rgba(255, 255, 255, 0.98);
             border-radius: 24px;
-            box-shadow: 
+            box-shadow:
                 0 20px 60px rgba(0, 0, 0, 0.2),
                 0 8px 32px rgba(0, 0, 0, 0.1),
                 inset 0 1px 0 rgba(255, 255, 255, 0.9);
@@ -202,6 +202,7 @@ if (isset($_GET['logout'])) {
                 opacity: 0;
                 transform: translateY(30px);
             }
+
             to {
                 opacity: 1;
                 transform: translateY(0);
@@ -224,9 +225,9 @@ if (isset($_GET['logout'])) {
             left: 0;
             right: 0;
             bottom: 0;
-            background: linear-gradient(135deg, 
-                rgba(59, 130, 246, 0.1) 0%, 
-                rgba(147, 197, 253, 0.05) 100%);
+            background: linear-gradient(135deg,
+                    rgba(59, 130, 246, 0.1) 0%,
+                    rgba(147, 197, 253, 0.05) 100%);
 
         }
 
@@ -245,7 +246,7 @@ if (isset($_GET['logout'])) {
         }
 
         .brand-icon i {
-            font-size:1.5rem;
+            font-size: 1.5rem;
             color: white;
         }
 
@@ -373,11 +374,11 @@ if (isset($_GET['logout'])) {
             box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1) !important;
         }
 
-        .form-control.success + .password-toggle {
+        .form-control.success+.password-toggle {
             color: #10b981 !important;
         }
 
-        .form-control.error + .password-toggle {
+        .form-control.error+.password-toggle {
             color: #ef4444 !important;
         }
 
@@ -584,8 +585,13 @@ if (isset($_GET['logout'])) {
         }
 
         @keyframes spin {
-            0% { transform: translate(-50%, -50%) rotate(0deg); }
-            100% { transform: translate(-50%, -50%) rotate(360deg); }
+            0% {
+                transform: translate(-50%, -50%) rotate(0deg);
+            }
+
+            100% {
+                transform: translate(-50%, -50%) rotate(360deg);
+            }
         }
 
         /* Footer positioning */
@@ -600,16 +606,16 @@ if (isset($_GET['logout'])) {
             .login-wrapper {
                 padding: 20px 15px;
             }
-            
+
             .login-container {
                 max-width: 100%;
                 border-radius: 20px;
             }
-            
+
             .login-header {
                 padding: 35px 25px;
             }
-            
+
             .login-body {
                 padding: 35px 25px;
             }
@@ -636,7 +642,7 @@ if (isset($_GET['logout'])) {
             .login-header {
                 padding: 30px 20px;
             }
-            
+
             .login-body {
                 padding: 30px 20px;
             }
@@ -678,9 +684,19 @@ if (isset($_GET['logout'])) {
 
         /* Shake animation for errors */
         @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            25% { transform: translateX(-5px); }
-            75% { transform: translateX(5px); }
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-5px);
+            }
+
+            75% {
+                transform: translateX(5px);
+            }
         }
 
         /* Better error message styling */
@@ -701,6 +717,7 @@ if (isset($_GET['logout'])) {
                 opacity: 0;
                 transform: translateY(-10px);
             }
+
             to {
                 opacity: 1;
                 transform: translateY(0);
@@ -734,12 +751,13 @@ if (isset($_GET['logout'])) {
             outline-offset: 2px;
         }
 
-        
+
         * {
             transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
         }
     </style>
 </head>
+
 <body>
     <div class="login-wrapper">
         <div class="login-container">
@@ -748,17 +766,17 @@ if (isset($_GET['logout'])) {
                     <i class="fas fa-stethoscope"></i>
                 </div>
                 <h1>VetCare Store</h1>
-                <p>Hệ thống quản lý phòng khám</p>
+                <p>Cửa hàng phòng khám thú y</p>
             </div>
 
             <div class="login-body">
-                <?php if($success): ?>
+                <?php if ($success): ?>
                     <div class="alert alert-success" role="alert">
                         <i class="fas fa-check-circle"></i><?= htmlspecialchars($success) ?>
                     </div>
                 <?php endif; ?>
-                
-                <?php if($err): ?>
+
+                <?php if ($err): ?>
                     <div class="alert alert-danger" role="alert">
                         <i class="fas fa-exclamation-triangle"></i><?= htmlspecialchars($err) ?>
                     </div>
@@ -773,10 +791,10 @@ if (isset($_GET['logout'])) {
                     <div class="form-group">
                         <label class="form-label">Tên đăng nhập, Email hoặc Số điện thoại</label>
                         <div class="password-wrapper">
-                            <input type="text" name="username" id="username" class="form-control" 
-                                   placeholder="Nhập tên đăng nhập, email hoặc số điện thoại"
-                                   value="<?= isset($_POST['username']) ? htmlspecialchars($_POST['username']) : '' ?>" 
-                                   required>
+                            <input type="text" name="username" id="username" class="form-control"
+                                placeholder="Nhập tên đăng nhập, email hoặc số điện thoại"
+                                value="<?= isset($_POST['username']) ? htmlspecialchars($_POST['username']) : '' ?>"
+                                required>
                             <i class="fas fa-check validation-icon" id="usernameValidIcon"></i>
                         </div>
                     </div>
@@ -784,8 +802,8 @@ if (isset($_GET['logout'])) {
                     <div class="form-group">
                         <label class="form-label">Mật khẩu</label>
                         <div class="password-wrapper">
-                            <input type="password" name="password" id="password" class="form-control" 
-                                   placeholder="Nhập mật khẩu" required>
+                            <input type="password" name="password" id="password" class="form-control"
+                                placeholder="Nhập mật khẩu" required>
                             <i class="fas fa-check validation-icon" id="passwordValidIcon"></i>
                             <button type="button" class="password-toggle" onclick="togglePassword()">
                                 <i class="fas fa-eye" id="toggleIcon"></i>
@@ -817,7 +835,7 @@ if (isset($_GET['logout'])) {
                 </div>
 
                 <div class="register-link">
-                    <p>Chưa có tài khoản? 
+                    <p>Chưa có tài khoản?
                         <a href="register.php">
                             <i class="fas fa-user-plus me-1"></i>Đăng ký ngay
                         </a>
@@ -836,7 +854,7 @@ if (isset($_GET['logout'])) {
         function togglePassword() {
             const passwordInput = document.getElementById('password');
             const toggleIcon = document.getElementById('toggleIcon');
-            
+
             if (passwordInput.type === 'password') {
                 passwordInput.type = 'text';
                 toggleIcon.classList.remove('fa-eye');
@@ -868,7 +886,7 @@ if (isset($_GET['logout'])) {
 
             function validateField(input, icon) {
                 const value = input.value.trim();
-                
+
                 if (value.length >= 3) {
                     input.classList.remove('error');
                     input.classList.add('success');
@@ -890,7 +908,7 @@ if (isset($_GET['logout'])) {
                 input.classList.add('error', 'is-invalid');
                 icon.classList.remove('success', 'show');
                 icon.classList.add('error');
-                
+
                 // Add shake animation
                 setTimeout(() => {
                     input.classList.remove('is-invalid');
@@ -910,7 +928,7 @@ if (isset($_GET['logout'])) {
                 if (!form.checkValidity()) {
                     event.preventDefault();
                     event.stopPropagation();
-                    
+
                     // Visual feedback for invalid fields
                     if (!usernameInput.value.trim()) {
                         setFieldError(usernameInput, usernameValidIcon);
@@ -943,7 +961,7 @@ if (isset($_GET['logout'])) {
             };
         });
 
-        document.getElementById("loginForm").addEventListener("submit", async function (e) {
+        document.getElementById("loginForm").addEventListener("submit", async function(e) {
             e.preventDefault();
 
             const formData = new FormData(this);
@@ -977,22 +995,22 @@ if (isset($_GET['logout'])) {
                 if (result.status === "success") {
                     const u = result.user;
                     console.log("User info:", u); // Debug log
-                    
+
                     localStorage.setItem("userInfo", JSON.stringify({
                         user_id: u.user_id,
                         username: u.username,
                         role: u.role,
                         role_id: u.role_id
                     }));
-                    
+
                     // Visual feedback cho success
                     window.handleLoginResponse(true, result.message);
-                    
+
                     // Hiển thị thông báo thành công
                     loginMessage.className = 'alert alert-success';
                     loginMessage.innerHTML = '<i class="fas fa-check-circle"></i>' + result.message;
                     loginMessage.style.display = 'block';
-                    
+
                     // Trong phần xử lý redirect sau khi đăng nhập thành công:
                     setTimeout(() => {
                         if (u.role === 'admin' || u.role_id == 1) {
@@ -1010,7 +1028,7 @@ if (isset($_GET['logout'])) {
                 } else {
                     // Visual feedback cho error
                     window.handleLoginResponse(false, result.message);
-                    
+
                     // Hiển thị thông báo lỗi cụ thể từ server
                     loginMessage.className = 'alert alert-danger';
                     loginMessage.innerHTML = '<i class="fas fa-exclamation-triangle"></i>' + (result.message || "Đăng nhập thất bại!");
@@ -1019,10 +1037,10 @@ if (isset($_GET['logout'])) {
 
             } catch (err) {
                 console.error("Lỗi:", err);
-                
+
                 // Visual feedback cho error
                 window.handleLoginResponse(false, "Lỗi kết nối");
-                
+
                 loginMessage.className = 'alert alert-danger';
                 loginMessage.innerHTML = '<i class="fas fa-exclamation-triangle"></i>Lỗi kết nối hoặc server không phản hồi!';
                 loginMessage.style.display = 'block';
@@ -1032,7 +1050,7 @@ if (isset($_GET['logout'])) {
                 loginBtn.disabled = false;
             }
         });
-
     </script>
 </body>
-</html> 
+
+</html>

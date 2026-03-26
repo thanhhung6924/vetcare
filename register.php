@@ -21,7 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $password = $_POST['password'];
     $confirm_password = $_POST['confirm_password'];
     $terms = isset($_POST['terms']);
-    
+
     // Validation
     if (!$full_name || !$gender || !$username || !$email || !$phone || !$password || !$confirm_password) {
         $err = 'Vui lòng điền đầy đủ thông tin!';
@@ -40,31 +40,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stmt->bind_param('sss', $username, $email, $phone);
             $stmt->execute();
             $result = $stmt->get_result();
-            
+
             if ($result->num_rows > 0) {
                 $err = 'Tên đăng nhập, email hoặc số điện thoại đã tồn tại!';
             } else {
                 // Bắt đầu transaction
                 $conn->begin_transaction();
-                
+
                 try {
-                                    // Thêm user mới (role_id = 3 cho patient) - không có phone_number
-                $stmt = $conn->prepare("INSERT INTO users (username, email, password, role_id, status, created_at) VALUES (?, ?, ?, 3, 'active', NOW())");
+                    // Thêm user mới (role_id = 3 cho patient) - không có phone_number
+                    $stmt = $conn->prepare("INSERT INTO users (username, email, password, role_id, status, created_at) VALUES (?, ?, ?, 3, 'active', NOW())");
                     if ($stmt) {
                         $stmt->bind_param('sss', $username, $email, $password);
                         if ($stmt->execute()) {
                             $user_id = $conn->insert_id;
-                            
+
                             // Thêm thông tin chi tiết bao gồm số điện thoại
                             $stmt2 = $conn->prepare("INSERT INTO users_info (user_id, full_name, gender, phone, created_at) VALUES (?, ?, ?, ?, NOW())");
                             if ($stmt2) {
                                 $stmt2->bind_param('isss', $user_id, $full_name, $gender, $phone);
                                 if ($stmt2->execute()) {
                                     $conn->commit();
-                                    
+
                                     // Set success message
                                     $success = 'Đăng ký tài khoản thành công! Bạn sẽ được chuyển đến trang đăng nhập sau 5 giây...';
-                                    
+
                                     // Gửi email chào mừng
                                     try {
                                         sendRegistrationEmail($email, $full_name);
@@ -72,7 +72,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                     } catch (Exception $e) {
                                         error_log("Failed to send registration email: " . $e->getMessage());
                                     }
-                                    
+
                                     // Clear form data
                                     $_POST = array();
                                 } else {
@@ -87,7 +87,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     } else {
                         throw new Exception('Lỗi chuẩn bị câu lệnh tạo user: ' . $conn->error);
                     }
-                    
                 } catch (Exception $e) {
                     $conn->rollback();
                     $err = 'Có lỗi xảy ra khi đăng ký. Vui lòng thử lại! Chi tiết: ' . $e->getMessage();
@@ -101,6 +100,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 ?>
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -131,10 +131,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             left: 0;
             width: 100%;
             height: 100%;
-            background: linear-gradient(135deg, 
-                rgba(15, 23, 42, 0.8) 0%, 
-                rgba(30, 41, 59, 0.85) 50%,
-                rgba(51, 65, 85, 0.8) 100%);
+            background: linear-gradient(135deg,
+                    rgba(15, 23, 42, 0.8) 0%,
+                    rgba(30, 41, 59, 0.85) 50%,
+                    rgba(51, 65, 85, 0.8) 100%);
             z-index: 1;
         }
 
@@ -153,7 +153,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             max-width: 900px;
             background: rgba(255, 255, 255, 0.98);
             border-radius: 24px;
-            box-shadow: 
+            box-shadow:
                 0 25px 50px rgba(0, 0, 0, 0.2),
                 0 8px 32px rgba(0, 0, 0, 0.1),
                 inset 0 1px 0 rgba(255, 255, 255, 0.9);
@@ -168,6 +168,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 opacity: 0;
                 transform: translateY(30px);
             }
+
             to {
                 opacity: 1;
                 transform: translateY(0);
@@ -194,9 +195,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             left: 0;
             right: 0;
             bottom: 0;
-            background: linear-gradient(135deg, 
-                rgba(59, 130, 246, 0.1) 0%, 
-                rgba(147, 197, 253, 0.05) 100%);
+            background: linear-gradient(135deg,
+                    rgba(59, 130, 246, 0.1) 0%,
+                    rgba(147, 197, 253, 0.05) 100%);
         }
 
         .register-left-content {
@@ -276,12 +277,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         .register-right::-webkit-scrollbar {
             width: 6px;
         }
-        
+
         .register-right::-webkit-scrollbar-track {
             background: #f1f1f1;
             border-radius: 10px;
         }
-        
+
         .register-right::-webkit-scrollbar-thumb {
             background: linear-gradient(135deg, #3b82f6, #1e40af);
             border-radius: 10px;
@@ -309,17 +310,32 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             animation: fadeInUp 0.6s ease-out;
         }
 
-        .form-group:nth-child(1) { animation-delay: 0.1s; }
-        .form-group:nth-child(2) { animation-delay: 0.2s; }
-        .form-group:nth-child(3) { animation-delay: 0.3s; }
-        .form-group:nth-child(4) { animation-delay: 0.4s; }
-        .form-group:nth-child(5) { animation-delay: 0.5s; }
+        .form-group:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .form-group:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .form-group:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .form-group:nth-child(4) {
+            animation-delay: 0.4s;
+        }
+
+        .form-group:nth-child(5) {
+            animation-delay: 0.5s;
+        }
 
         @keyframes fadeInUp {
             from {
                 opacity: 0;
                 transform: translateY(20px);
             }
+
             to {
                 opacity: 1;
                 transform: translateY(0);
@@ -407,14 +423,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             border-radius: 2px;
         }
 
-        .strength-weak { 
-            background: #ef4444; 
+        .strength-weak {
+            background: #ef4444;
         }
-        .strength-medium { 
-            background: #f59e0b; 
+
+        .strength-medium {
+            background: #f59e0b;
         }
-        .strength-strong { 
-            background: #10b981; 
+
+        .strength-strong {
+            background: #10b981;
         }
 
         .form-check {
@@ -626,16 +644,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             .register-container {
                 max-width: 600px;
             }
-            
+
             .register-left {
                 display: none;
             }
-            
+
             .register-right {
                 padding: 40px 30px;
                 max-height: none;
             }
-            
+
             .register-wrapper {
                 padding: 30px 15px;
             }
@@ -650,12 +668,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             .register-wrapper {
                 padding: 20px 10px;
             }
-            
+
             .register-container {
                 border-radius: 20px;
                 max-width: 100%;
             }
-            
+
             .register-right {
                 padding: 30px 20px;
             }
@@ -678,7 +696,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             .register-right {
                 padding: 25px 15px;
             }
-            
+
             .register-header h3 {
                 font-size: 1.5rem;
             }
@@ -747,8 +765,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         @keyframes spin {
-            0% { transform: translate(-50%, -50%) rotate(0deg); }
-            100% { transform: translate(-50%, -50%) rotate(360deg); }
+            0% {
+                transform: translate(-50%, -50%) rotate(0deg);
+            }
+
+            100% {
+                transform: translate(-50%, -50%) rotate(360deg);
+            }
         }
 
         /* Smooth transitions */
@@ -858,6 +881,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     </style>
 </head>
+
 <body>
     <div class="register-wrapper">
         <div class="register-container">
@@ -869,8 +893,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             <div class="brand-icon">
                                 <i class="fas fa-user-plus"></i>
                             </div>
-                            <h2>Tham gia VetCare Store</h2>
-                            <p>Đăng ký tài khoản để trải nghiệm dịch vụ chăm sóc sức khỏe hiện đại và toàn diện.</p>
+                            <h2>Chào mừng đến với VetCare</h2>
+                            <p>Đăng ký tài khoản để mua sắm sản phẩm thú y chất lượng, theo dõi đơn hàng và cập nhật kiến thức chăm sóc thú cưng hữu ích.</p>
                             <div class="feature-icons">
                                 <div class="text-center">
                                     <i class="fas fa-calendar-check fa-2x mb-2"></i>
@@ -897,7 +921,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             <p>Tạo tài khoản mới để bắt đầu sử dụng VetCare Store</p>
                         </div>
 
-                        <?php if($success): ?>
+                        <?php if ($success): ?>
                             <div class="alert alert-success" role="alert">
                                 <i class="fas fa-check-circle"></i><?= htmlspecialchars($success) ?>
                                 <div class="mt-2">
@@ -912,18 +936,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                 let countdown = 5;
                                 const countdownElement = document.getElementById('countdown');
                                 const progressBar = document.getElementById('redirectProgress');
-                                
+
                                 const timer = setInterval(() => {
                                     countdown--;
                                     countdownElement.textContent = countdown;
                                     progressBar.style.width = ((5 - countdown) * 20) + '%';
-                                    
+
                                     if (countdown <= 0) {
                                         clearInterval(timer);
                                         window.location.href = 'login.php?registered=1';
                                     }
                                 }, 1000);
-                                
+
                                 // Also show immediate redirect option
                                 setTimeout(() => {
                                     const alertDiv = document.querySelector('.alert-success');
@@ -933,8 +957,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                 }, 1000);
                             </script>
                         <?php endif; ?>
-                        
-                        <?php if($err): ?>
+
+                        <?php if ($err): ?>
                             <div class="alert alert-danger" role="alert">
                                 <i class="fas fa-exclamation-triangle"></i><?= htmlspecialchars($err) ?>
                             </div>
@@ -944,10 +968,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             <!-- Personal Information -->
                             <div class="form-group">
                                 <label class="form-label">Họ và tên đầy đủ</label>
-                                <input type="text" name="full_name" class="form-control" 
-                                       placeholder="Nhập họ và tên đầy đủ"
-                                       value="<?= isset($_POST['full_name']) ? htmlspecialchars($_POST['full_name']) : '' ?>" 
-                                       required>
+                                <input type="text" name="full_name" class="form-control"
+                                    placeholder="Nhập họ và tên đầy đủ"
+                                    value="<?= isset($_POST['full_name']) ? htmlspecialchars($_POST['full_name']) : '' ?>"
+                                    required>
                             </div>
 
                             <div class="form-group">
@@ -965,29 +989,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label class="form-label">Tên đăng nhập</label>
-                                        <input type="text" name="username" class="form-control" 
-                                               placeholder="Ít nhất 3 ký tự"
-                                               value="<?= isset($_POST['username']) ? htmlspecialchars($_POST['username']) : '' ?>" 
-                                               required minlength="3">
+                                        <input type="text" name="username" class="form-control"
+                                            placeholder="Ít nhất 3 ký tự"
+                                            value="<?= isset($_POST['username']) ? htmlspecialchars($_POST['username']) : '' ?>"
+                                            required minlength="3">
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label class="form-label">Số điện thoại</label>
-                                        <input type="tel" name="phone" class="form-control" 
-                                               placeholder="10-11 số"
-                                               value="<?= isset($_POST['phone']) ? htmlspecialchars($_POST['phone']) : '' ?>" 
-                                               required pattern="[0-9]{10,11}">
+                                        <input type="tel" name="phone" class="form-control"
+                                            placeholder="10-11 số"
+                                            value="<?= isset($_POST['phone']) ? htmlspecialchars($_POST['phone']) : '' ?>"
+                                            required pattern="[0-9]{10,11}">
                                     </div>
                                 </div>
                             </div>
 
                             <div class="form-group">
                                 <label class="form-label">Địa chỉ email</label>
-                                <input type="email" name="email" class="form-control" 
-                                       placeholder="example@email.com"
-                                       value="<?= isset($_POST['email']) ? htmlspecialchars($_POST['email']) : '' ?>" 
-                                       required>
+                                <input type="email" name="email" class="form-control"
+                                    placeholder="example@email.com"
+                                    value="<?= isset($_POST['email']) ? htmlspecialchars($_POST['email']) : '' ?>"
+                                    required>
                             </div>
 
                             <!-- Password Fields -->
@@ -996,8 +1020,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                     <div class="form-group">
                                         <label class="form-label">Mật khẩu</label>
                                         <div class="input-group">
-                                            <input type="password" name="password" id="password" class="form-control" 
-                                                   placeholder="Ít nhất 6 ký tự" required minlength="6">
+                                            <input type="password" name="password" id="password" class="form-control"
+                                                placeholder="Ít nhất 6 ký tự" required minlength="6">
                                             <span class="input-group-text" onclick="togglePassword('password', 'toggleIcon1')">
                                                 <i class="fas fa-eye" id="toggleIcon1"></i>
                                             </span>
@@ -1011,8 +1035,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                     <div class="form-group">
                                         <label class="form-label">Xác nhận mật khẩu</label>
                                         <div class="input-group">
-                                            <input type="password" name="confirm_password" id="confirm_password" class="form-control" 
-                                                   placeholder="Nhập lại mật khẩu" required>
+                                            <input type="password" name="confirm_password" id="confirm_password" class="form-control"
+                                                placeholder="Nhập lại mật khẩu" required>
                                             <span class="input-group-text" onclick="togglePassword('confirm_password', 'toggleIcon2')">
                                                 <i class="fas fa-eye" id="toggleIcon2"></i>
                                             </span>
@@ -1025,8 +1049,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             <div class="form-check">
                                 <input type="checkbox" name="terms" class="form-check-input" id="terms" required>
                                 <label class="form-check-label" for="terms">
-                                    Tôi đồng ý với 
-                                    <a href="#" data-bs-toggle="modal" data-bs-target="#termsModal">Điều khoản sử dụng</a> và 
+                                    Tôi đồng ý với
+                                    <a href="#" data-bs-toggle="modal" data-bs-target="#termsModal">Điều khoản sử dụng</a> và
                                     <a href="#" data-bs-toggle="modal" data-bs-target="#privacyModal">Chính sách bảo mật</a>
                                 </label>
                             </div>
@@ -1041,7 +1065,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         </div>
 
                         <div class="login-link">
-                            <p>Đã có tài khoản? 
+                            <p>Đã có tài khoản?
                                 <a href="login.php">
                                     <i class="fas fa-sign-in-alt me-1"></i>Đăng nhập ngay
                                 </a>
@@ -1066,13 +1090,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <div class="modal-body">
                     <h6>1. Chấp nhận điều khoản</h6>
                     <p>Bằng việc sử dụng dịch vụ VetCare Store, bạn đồng ý tuân thủ các điều khoản này.</p>
-                    
+
                     <h6>2. Sử dụng dịch vụ</h6>
                     <p>Bạn cam kết sử dụng dịch vụ một cách hợp pháp và không vi phạm quyền của bên thứ ba.</p>
-                    
+
                     <h6>3. Bảo mật thông tin</h6>
                     <p>Chúng tôi cam kết bảo vệ thông tin cá nhân của bạn theo chính sách bảo mật.</p>
-                    
+
                     <h6>4. Trách nhiệm</h6>
                     <p>VetCare Store không chịu trách nhiệm cho bất kỳ thiệt hại nào phát sinh từ việc sử dụng dịch vụ.</p>
                 </div>
@@ -1096,13 +1120,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <div class="modal-body">
                     <h6>1. Thu thập thông tin</h6>
                     <p>Chúng tôi chỉ thu thập thông tin cần thiết để cung cấp dịch vụ y tế tốt nhất.</p>
-                    
+
                     <h6>2. Sử dụng thông tin</h6>
                     <p>Thông tin của bạn được sử dụng để cung cấp dịch vụ, hỗ trợ khách hàng và cải thiện chất lượng.</p>
-                    
+
                     <h6>3. Chia sẻ thông tin</h6>
                     <p>Chúng tôi không chia sẻ thông tin cá nhân với bên thứ ba khi chưa có sự đồng ý của bạn.</p>
-                    
+
                     <h6>4. Bảo mật dữ liệu</h6>
                     <p>Chúng tôi áp dụng các biện pháp bảo mật tiên tiến để bảo vệ dữ liệu của bạn.</p>
                 </div>
@@ -1121,7 +1145,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         function togglePassword(fieldId, iconId) {
             const passwordInput = document.getElementById(fieldId);
             const toggleIcon = document.getElementById(iconId);
-            
+
             if (passwordInput.type === 'password') {
                 passwordInput.type = 'text';
                 toggleIcon.classList.remove('fa-eye');
@@ -1138,15 +1162,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             const password = this.value;
             const strengthBar = document.getElementById('strengthBar');
             let strength = 0;
-            
+
             // Check password criteria
             if (password.length >= 6) strength += 25;
             if (password.match(/[a-z]/)) strength += 25;
             if (password.match(/[A-Z]/)) strength += 25;
             if (password.match(/[0-9]/)) strength += 25;
-            
+
             strengthBar.style.width = strength + '%';
-            
+
             if (strength < 50) {
                 strengthBar.className = 'strength-bar strength-weak';
             } else if (strength < 75) {
@@ -1160,7 +1184,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         document.getElementById('confirm_password').addEventListener('input', function() {
             const password = document.getElementById('password').value;
             const confirmPassword = this.value;
-            
+
             if (password !== confirmPassword) {
                 this.setCustomValidity('Mật khẩu xác nhận không khớp');
             } else {
@@ -1203,4 +1227,5 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         });
     </script>
 </body>
-</html> 
+
+</html>
